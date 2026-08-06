@@ -1,20 +1,18 @@
-#!name = 拼多多包裹 JSON
-#!desc = 捕获拼多多登录上下文，并通过自定义 HTTP 请求返回包裹 JSON。首次使用建议打开一次拼多多包裹页面。
+#!name = 拼多多包裹 JSON 缓存
+#!desc = 捕获拼多多 App 真实包裹接口的成功响应，并通过本地自定义请求返回缓存 JSON；不重放动态签名，不保存 Cookie。
 #!author = Ferany Dev
 #!system = iOS,iPadOS,macOS
-#!loon_version = 3.5.1(978)
-#!tag = 拼多多,包裹,工具
+#!tag = 拼多多,包裹,物流,工具
 #!type = normal
 
 [Argument]
-pdduid = input,"",tag=备用 pdduid,desc=通常自动从拼多多请求中获取，留空即可
-install_token = input,"",tag=备用 install_token,desc=通常自动从包裹请求体获取，留空即可
-output = select,"normalized","raw",tag=默认输出,desc=normalized 为精简字段，raw 为拼多多原始 JSON
-notify = switch,true,tag=模板更新通知,desc=捕获到新的包裹请求模板时发送通知
-timeout = input,"15",tag=查询超时秒数,desc=主动请求拼多多接口的超时时间
+output = select,"normalized","raw",tag=默认输出,desc=normalized 返回整理后的字段；raw 返回拼多多原始响应 JSON
+notify = switch,true,tag=更新通知,desc=包裹内容发生变化或首次缓存成功时发送通知
+stale_minutes = input,"60",tag=过期提示分钟数,desc=超过该时间会标记 stale=true，但仍会返回缓存；填 0 表示永不过期
 
 [Script]
-http-request ^https:\/\/api\.pinduoduo\.com\/.* script-path=https://raw.githubusercontent.com/feranydev/loon-pdd-package/main/pdd_package.js,requires-body=true,timeout=30,tag=拼多多包裹 JSON,argument=[{pdduid},{install_token},{output},{notify},{timeout}],enable=true
+http-response ^https:\/\/api\.pinduoduo\.com\/api\/express_trackbox\/station\/package(?:\?.*)?$ script-path=https://raw.githubusercontent.com/USER/REPO/main/pdd_package.js,requires-body=true,timeout=10,tag=拼多多包裹响应缓存,argument=[{output},{notify},{stale_minutes}],enable=true
+http-request ^https:\/\/api\.pinduoduo\.com\/loon\/packages(?:\?.*)?$ script-path=https://raw.githubusercontent.com/USER/REPO/main/pdd_package.js,timeout=10,tag=拼多多包裹 JSON 接口,argument=[{output},{notify},{stale_minutes}],enable=true
 
 [Mitm]
 hostname = api.pinduoduo.com
