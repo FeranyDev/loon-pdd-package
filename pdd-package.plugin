@@ -11,8 +11,8 @@ notify = switch,true,tag=更新通知,desc=包裹内容发生变化或首次缓�
 stale_minutes = input,"60",tag=过期提示分钟数,desc=超过该时间会标记 stale=true，但仍会返回缓存；填 0 表示永不过期
 
 [Script]
-http-response ^https:\/\/api\.pinduoduo\.com\/api\/express_trackbox\/station\/package(?:\?.*)?$ script-path=https://raw.githubusercontent.com/USER/REPO/main/pdd_package.js,requires-body=true,timeout=10,tag=拼多多包裹响应缓存,argument=[{output},{notify},{stale_minutes}],enable=true
-http-request ^https:\/\/api\.pinduoduo\.com\/loon\/packages(?:\?.*)?$ script-path=https://raw.githubusercontent.com/USER/REPO/main/pdd_package.js,timeout=10,tag=拼多多包裹 JSON 接口,argument=[{output},{notify},{stale_minutes}],enable=true
+http-response ^https:\/\/api\.pinduoduo\.com\/api\/express_trackbox\/station\/package(?:\?.*)?$ script-path=https://raw.githubusercontent.com/FeranyDev/loon-pdd-package/main/pdd_package.js,requires-body=true,timeout=10,tag=拼多多包裹响应缓存,argument=[{output},{notify},{stale_minutes}],enable=true
+http-request ^https:\/\/api\.pinduoduo\.com\/loon\/packages(?:\?.*)?$ script-path=https://raw.githubusercontent.com/FeranyDev/loon-pdd-package/main/pdd_package.js,timeout=10,tag=拼多多包裹 JSON 接口,argument=[{output},{notify},{stale_minutes}],enable=true
 
 [Mitm]
 hostname = api.pinduoduo.com
